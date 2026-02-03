@@ -37,8 +37,8 @@ export function CurrentWeather({ data }: CurrentWeatherProps) {
   }
 
   return (
-    <section id="current" className="animate-fade-in">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-500/15 via-white/95 to-slate-100/95 dark:from-blue-900/30 dark:via-slate-800/95 dark:to-slate-900/95 backdrop-blur-card border border-white/60 dark:border-slate-600/60 shadow-card p-6 sm:p-8">
+    <section id="current" className="animate-fade-in w-full min-w-0">
+      <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-blue-500/15 via-white/95 to-slate-100/95 dark:from-blue-900/30 dark:via-slate-800/95 dark:to-slate-900/95 backdrop-blur-card border border-white/60 dark:border-slate-600/60 shadow-card p-4 sm:p-6 md:p-8">
         <div
           className="absolute inset-0 opacity-25 dark:opacity-15 bg-cover bg-center"
           style={{
@@ -46,23 +46,23 @@ export function CurrentWeather({ data }: CurrentWeatherProps) {
           }}
           aria-hidden
         />
-        <div className="relative flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div className="flex items-center gap-4">
+        <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-6">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <img
               src={getIconUrl(icon)}
               alt={w?.description ?? 'Weather'}
-              className="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-md"
+              className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-md shrink-0"
             />
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-800 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-800 dark:text-white truncate" title={`${data.name}, ${data.sys.country}`}>
                 {data.name}, {data.sys.country}
               </h2>
-              <p className="text-slate-600 dark:text-slate-300 capitalize mt-1">{w?.description ?? '—'}</p>
-              <p className="text-5xl sm:text-6xl font-bold text-blue-600 dark:text-blue-400 mt-2">{temp}°C</p>
-              <p className="text-slate-500 dark:text-slate-400 text-sm">Feels like {feelsLike}°C</p>
+              <p className="text-slate-600 dark:text-slate-300 capitalize mt-0.5 sm:mt-1 text-sm sm:text-base">{w?.description ?? '—'}</p>
+              <p className="text-4xl sm:text-5xl md:text-6xl font-bold text-blue-600 dark:text-blue-400 mt-1 sm:mt-2">{temp}°C</p>
+              <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">Feels like {feelsLike}°C</p>
             </div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 text-slate-700 dark:text-slate-200">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 text-slate-700 dark:text-slate-200 min-w-0">
             {[
               { label: 'Humidity', value: `${data.main.humidity}%`, tip: metricTooltips.Humidity },
               { label: 'Wind', value: `${data.wind.speed} m/s ${windDir}`, tip: metricTooltips.Wind },
@@ -72,12 +72,12 @@ export function CurrentWeather({ data }: CurrentWeatherProps) {
               { label: 'Dew point', value: `${dew}°C`, tip: metricTooltips['Dew point'] },
             ].map(({ label, value, tip }) => (
               <Tooltip key={label} content={tip} side="top">
-                <div className="bg-white/70 dark:bg-slate-700/70 rounded-xl p-3 sm:p-4 backdrop-blur-sm border border-slate-200/60 dark:border-slate-600/60 cursor-help">
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                <div className="bg-white/70 dark:bg-slate-700/70 rounded-lg sm:rounded-xl p-2.5 sm:p-3 md:p-4 backdrop-blur-sm border border-slate-200/60 dark:border-slate-600/60 cursor-help min-w-0 min-h-[44px] flex flex-col justify-center">
+                  <p className="text-[10px] sm:text-xs md:text-sm text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
                     {label}
-                    <span className="inline-flex w-4 h-4 rounded-full bg-blue-500/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 text-[10px] items-center justify-center font-bold">?</span>
+                    <span className="inline-flex w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-blue-500/20 dark:bg-blue-400/20 text-blue-600 dark:text-blue-400 text-[9px] sm:text-[10px] items-center justify-center font-bold shrink-0">?</span>
                   </p>
-                  <p className="text-lg sm:text-xl font-semibold mt-0.5">{value}</p>
+                  <p className="text-base sm:text-lg md:text-xl font-semibold mt-0.5 truncate">{value}</p>
                 </div>
               </Tooltip>
             ))}

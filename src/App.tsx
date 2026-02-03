@@ -97,9 +97,9 @@ export default function App() {
 
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-900 transition-colors">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-900 transition-colors overflow-x-hidden w-full">
       <Header />
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 overflow-x-hidden min-w-0">
         <Hero />
         <div className="mt-8 mb-10">
           <SearchBar
@@ -113,7 +113,7 @@ export default function App() {
 
         {error && (
           <div
-            className="mb-6 p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 flex flex-wrap items-center gap-3"
+            className="mb-4 sm:mb-6 p-3 sm:p-4 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 text-sm sm:text-base"
             role="alert"
           >
             <span className="flex-1 min-w-0">{error}</span>
@@ -121,7 +121,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => loadWeather(suggestedCity)}
-                className="px-4 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 transition-colors"
+                className="px-4 py-3 min-h-[44px] rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 transition-colors text-sm sm:text-base touch-manipulation"
               >
                 Search &quot;{suggestedCity}&quot;
               </button>
@@ -137,7 +137,7 @@ export default function App() {
         )}
 
         {!loading && !current && !error && (
-          <p className="text-center text-slate-500 dark:text-slate-400 py-8">
+          <p className="text-center text-slate-500 dark:text-slate-400 py-6 sm:py-8 px-2 text-sm sm:text-base">
             Enter your region above or use your current location below to see weather.
           </p>
         )}

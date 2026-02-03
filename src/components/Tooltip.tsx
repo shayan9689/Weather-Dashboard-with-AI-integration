@@ -32,11 +32,23 @@ export function Tooltip({ children, content, side = 'top' }: TooltipProps) {
       className="relative inline-flex"
       onMouseEnter={() => setVisible(true)}
       onMouseLeave={() => setVisible(false)}
+      onClick={(e) => {
+        e.stopPropagation()
+        setVisible((v) => !v)
+      }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setVisible((v) => !v)
+        }
+      }}
     >
       {children}
       {visible && (
         <div
-          className={`absolute z-50 px-3 py-2 text-sm rounded-lg shadow-lg whitespace-nowrap max-w-xs whitespace-normal bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 ${positionClass}`}
+          className={`absolute z-50 px-3 py-2 text-xs sm:text-sm rounded-lg shadow-lg max-w-[min(16rem,85vw)] sm:max-w-xs whitespace-normal bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 ${positionClass}`}
           role="tooltip"
         >
           {content}
