@@ -5,6 +5,7 @@ import { Hero } from './components/Hero'
 import { SearchBar } from './components/SearchBar'
 import { CurrentWeather } from './components/CurrentWeather'
 import { DailyForecast } from './components/DailyForecast'
+import { ChatBot } from './components/ChatBot'
 import {
   getCurrentWeather,
   getCurrentWeatherByCoords,
@@ -152,6 +153,7 @@ export default function App() {
         )}
       </main>
       <Footer />
+      <ChatBot />
     </div>
   )
 }
